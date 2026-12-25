@@ -161,6 +161,12 @@ begin
                 exit when mismatch;
               end if;
             end loop;
+            -- The partial most-significant byte has no TKEEP or TSTRB bit.
+            if tdata'length mod 8 /= 0 then
+              mismatch := mismatch or
+                tdata(tdata'high downto 8 * tkeep'length) /=
+                expected_tdata(expected_tdata'high downto 8 * tkeep'length);
+            end if;
             if mismatch then
               check_field(tdata, expected_tdata, "TDATA mismatch, " & to_string(report_msg));
             end if;

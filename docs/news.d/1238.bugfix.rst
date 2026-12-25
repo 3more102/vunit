@@ -1,0 +1,1 @@
+Fix AXI Stream data checks for non-byte-aligned widths in both blocking and non-blocking mode.

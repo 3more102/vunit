@@ -903,6 +903,12 @@ package body axi_stream_pkg is
           exit when mismatch;
         end if;
       end loop;
+      -- The partial most-significant byte has no TKEEP or TSTRB bit.
+      if got_tdata'length mod 8 /= 0 then
+        mismatch := mismatch or
+          got_tdata(got_tdata'high downto 8 * got_tkeep'length) /=
+          expected_normalized(expected_normalized'high downto 8 * got_tkeep'length);
+      end if;
       if mismatch then
         check_equal(got_tdata, expected, "TDATA mismatch, " & msg);
       end if;

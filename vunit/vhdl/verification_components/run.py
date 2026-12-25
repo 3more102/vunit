@@ -148,6 +148,20 @@ for id_length in [0, 8]:
 
 TB_AXI_STREAM.test("test passing with no tkeep").set_generic("g_data_length", 16)
 
+TB_AXI_STREAM_PARTIAL_BYTE = LIB.test_bench("tb_axi_stream_partial_byte")
+for data_width in [1, 4, 7, 8, 9, 12, 15, 16]:
+    TB_AXI_STREAM_PARTIAL_BYTE.test("detect unmasked bit errors").add_config(
+        name=f"data_width={data_width}", generics=dict(data_width=data_width)
+    )
+    if data_width >= 8:
+        TB_AXI_STREAM_PARTIAL_BYTE.test("respect masks on complete bytes").add_config(
+            name=f"data_width={data_width}", generics=dict(data_width=data_width)
+        )
+    if data_width % 8:
+        TB_AXI_STREAM_PARTIAL_BYTE.test("detect partial byte when complete bytes masked").add_config(
+            name=f"data_width={data_width}", generics=dict(data_width=data_width)
+        )
+
 TB_AXI_STREAM_PROTOCOL_CHECKER = LIB.test_bench("tb_axi_stream_protocol_checker")
 
 for data_length in [0, 8, 32]:
